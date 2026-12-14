@@ -2,7 +2,7 @@
 
 **AI & Data Engineer** — Applied ML systems, web data pipelines, and quantized CPU/GPU inference.
 
-[Website](https://koivualeksi.github.io) · [Hugging Face](https://huggingface.co/koivualeksi) · [LinkedIn](https://www.linkedin.com/in/aleksikoivu/) · [X](https://x.com/koivualeksi) · `koivu.aleksi@gmail.com`
+[Website](https://koivualeksi.github.io) · [Hugging Face](https://huggingface.co/koivualeksi) · [LinkedIn](https://www.linkedin.com/in/aleksikoivu/) · [X](https://x.com/koivualeksi)
 
 ---
 
