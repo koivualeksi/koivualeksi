@@ -8,17 +8,18 @@
 
 ### Featured Project: [`htmlsift`](https://github.com/koivualeksi/htmlsift)
 
-A **43 MB Apache-2.0 CPU ONNX ML HTML main-content extractor** (`lxml`-only, zero GPL deps, ~33 ms/page on 1 CPU thread): a fast drop-in upgrade over heuristic extractors (Trafilatura, Readability, Resiliparse) for general web extraction, RAG, and LLM pre-training pipelines.
+A **4.7 MB Apache-2.0 pure-NumPy CPU ML HTML main-content extractor** (`lxml`-only, zero PyTorch/ONNX/GPL deps, ~24 ms/page / ~42 pg/s on 1 CPU thread, ~80 MB RSS): a fast drop-in upgrade over heuristic extractors (Trafilatura, Readability, Resiliparse) for general web extraction, RAG, and LLM pre-training pipelines.
 
-- **Zero-shot public extraction benchmarks (`mini`, CPU):** `0.8680` WCXB Test Word-F1 (vs Trafilatura `0.833`) · `0.8461` WebMainBench 7,809 ROUGE-5 (vs Trafilatura `0.6402`) · `0.6322` WebMainBench 545 (vs Trafilatura `0.4013`).
+- **Zero-shot public extraction benchmarks (`0.5.0 mini`, CPU):** `0.8903` WCXB Test Word-F1 (`0.8625` Dev, ahead of `rs-trafilatura` `0.859`) · `0.8542` WebMainBench 7,809 ROUGE-5 (vs Trafilatura `0.6402`) · `0.6577` WebMainBench 545 (vs Trafilatura `0.4013`) · `0.8951` DAnIEL 5-lang ROUGE-L (ahead of Readability `0.8904`).
 - **Pre-training pipelines (30k Common Crawl pages, 8k-capped, WARC-clustered 95% CIs):**
-  - **Hugging Face `datatrove` (FineWeb / FineWeb-2):** **1.95× faster** than Trafilatura (`65.8` vs `128.0 ms/doc`), **+20.3%** English deduped tokens, **+20.1%** FineWeb-2 tokens, **+6.2%** DCLM, **+9.4%** FineWeb-Edu ≥ 3.
-  - **NVIDIA NeMo Curator 1.4.0 (4-way vs `trafilatura`, `resiliparse`, `justext`):** **1.55× faster** than Trafilatura while beating all three built-ins on English `DCLM` (`+15.6%*`), `Edu ≥ 3` (`+15.1%*`), and `DCLM + Edu ≥ 3` (`+13.1%*`).
+  - **Hugging Face `datatrove` (FineWeb / FineWeb-2):** **1.60× faster** than Trafilatura (`34.0` vs `54.2 ms/doc`), **+16.0%\*** English deduped tokens (**+10.0%\*** DCLM, `+3.1%` FineWeb-Edu ≥ 3), **+15.0%\*** FineWeb-2 tokens (`hq_plus` `+4.9%`, `medu3` `+1.5%`, `mdclm` **+52.8%\***).
+  - **NVIDIA NeMo Curator 1.4.0 (4-way vs `trafilatura`, `resiliparse`, `justext`):** **1.35× faster** than Trafilatura (`173.1s` vs `232.8s`), highest English filter survival (`65.2%`), **+11.9%\*** DCLM, `+8.0%` Edu ≥ 3, `+4.8%` DCLM + Edu ≥ 3, and **+8.1%\*** non-English retained (**+5.5%\*** `medu3`).
 
 | Resource | Link |
 |---|---|
 | Interactive Demo (HF Space) | [huggingface.co/spaces/koivualeksi/htmlsift](https://huggingface.co/spaces/koivualeksi/htmlsift) |
 | Technical Writeup (FineWeb & NeMo Curator) | [koivualeksi.github.io/blog/htmlsift-pipelines](https://koivualeksi.github.io/blog/htmlsift-pipelines/) |
+| Research Note (Main Content Is a Policy) | [koivualeksi.github.io/blog/main-content-is-a-policy](https://koivualeksi.github.io/blog/main-content-is-a-policy/) |
 | Pip Package (`pip install htmlsift`) | [koivualeksi/htmlsift](https://github.com/koivualeksi/htmlsift) |
 | FineWeb & NeMo Curator Repros (Colab) | [koivualeksi/htmlsift-pipelines](https://github.com/koivualeksi/htmlsift-pipelines) |
 | Training, Distillation & Benchmarks | [koivualeksi/htmlsift-research](https://github.com/koivualeksi/htmlsift-research) |
@@ -32,7 +33,7 @@ A **43 MB Apache-2.0 CPU ONNX ML HTML main-content extractor** (`lxml`-only, zer
 ---
 
 ### Focus & Stack
-- **ML & Data:** PyTorch, Hugging Face Transformers, PEFT (QLoRA), ONNX Runtime & int8 quantization (PTQ/QAT), Common Crawl ingestion/filtering/dedup, RAG (`pgvector`, `bge-m3`), DSPy, evaluation harnesses.
+- **ML & Data:** PyTorch, Hugging Face Transformers, PEFT (QLoRA), int4/int8 quantization (PTQ/QAT) & ONNX Runtime, Common Crawl ingestion/filtering/dedup, RAG (`pgvector`, `bge-m3`), DSPy, evaluation harnesses.
 - **Systems:** Python, SQL, FastAPI, SQLAlchemy, Pydantic, Playwright, PostgreSQL, Docker, Linux, GitHub Actions.
 
 *Open to ML, AI & Data Engineering roles (Switzerland / EU / Remote), especially pre-training, data pipelines, applied ML systems, and research collaborations.*
